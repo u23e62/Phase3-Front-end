@@ -1,0 +1,115 @@
+diff --git a/src/App.css b/src/App.css
+index 1e4ce0f..7d55b75 100644
+--- a/src/App.css
++++ b/src/App.css
+@@ -14,3 +14,18 @@
+ .dashboard--messages {
+     grid-template-columns: minmax(16px, 1fr) minmax(0, 1120px) minmax(16px, 1fr);
+ }
++
++.tutor-initials {
++  display: grid;
++  place-items: center;
++  background-color: #E3DCFF;
++  color: #252035;
++  font-weight: 700;
++}
++
++.tutor-card .tutor-initials {
++  flex: 0 0 80px;
++  height: 80px;
++  border-radius: 50%;
++  font-size: 24px;
++}
+diff --git a/src/App.jsx b/src/App.jsx
+index 9c385b6..60504aa 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -21,6 +21,8 @@ export default function App() {
+ 
+   // "view" | "edit" | "review"
+   const [profileVariant, setProfileVariant] = useState("view");
++  const [selectedTutor, setSelectedTutor] = useState(null);
++  const profileTutor = profileVariant === "edit" ? null : selectedTutor;
+ 
+   // prototype states
+   const [isLoggedIn, setIsLoggedIn] = useState(false);
+@@ -124,6 +126,12 @@ export default function App() {
+           <ProfileCard 
+             isOpen={activePage === "Profile"} 
+             variant={profileVariant}
++            name={profileTutor?.tutorName}
++            imageUrl={profileTutor?.imageUrl}
++            initials={profileTutor?.initials}
++            description={profileTutor?.description}
++            classes={profileTutor ? [profileTutor.courseCode] : undefined}
++            availability={profileTutor?.availability}
+             onBookSession={() => {
+               navigateTo("Schedule");
+             }}
+@@ -143,7 +151,9 @@ export default function App() {
+           />
+ 
+           <ScheduleCard 
+-            isOpen={activePage === "Schedule"} 
++            key={selectedTutor?.listingId}
++            isOpen={activePage === "Schedule"}
++            availability={selectedTutor?.availability}
+             handleClose={() => {
+               navigateTo("Confirmation");
+             }}
+@@ -193,7 +203,8 @@ export default function App() {
+           
+           <Search
+             isOpen={activePage === "Search"}
+-            onViewTutor={() => {
++            onViewTutor={(tutor) => {
++              setSelectedTutor(tutor);
+               if (isAdmin) {
+                 navigateTo("Profile");
+                 setProfileVariant("review");
+diff --git a/src/profile-card/ProfileCard.jsx b/src/profile-card/ProfileCard.jsx
+index c816ec4..f9de7ec 100644
+--- a/src/profile-card/ProfileCard.jsx
++++ b/src/profile-card/ProfileCard.jsx
+@@ -3,6 +3,7 @@ import "./ProfileCard.css";
+ export default function ProfileCard({
+   name = "Priya Okafor",
+   imageUrl,
++  initials,
+   description = "Third-year CS major who loves breaking down recursion and pointers. Patient, visual explanations with plenty of practice problems.",
+   classes = ["CSC 220", "CSC 256", "MATH 226"],
+   availability = ["Mon 2:00–4:00 PM", "Wed 10:00 AM–12:00 PM", "Fri 1:00–3:00 PM"],
+@@ -21,6 +22,8 @@ export default function ProfileCard({
+       <div className="profile-card-left">
+         {imageUrl ? (
+           <img className="profile-card-avatar" src={imageUrl} alt={name} />
++        ) : initials ? (
++          <span className="profile-card-avatar tutor-initials" aria-hidden="true">{initials}</span>
+         ) : (
+           <div className="profile-card-avatar" />
+         )}
+diff --git a/src/search-component/Search.jsx b/src/search-component/Search.jsx
+index 3e8b540..7a2f7d8 100644
+--- a/src/search-component/Search.jsx
++++ b/src/search-component/Search.jsx
+@@ -71,13 +71,17 @@ export default function Search({isOpen, onViewTutor}) {
+       <div className="search-results">
+         {results.map((item) => (
+           <div className="tutor-card" key={item.listingId}>
+-            <img src={item.imageUrl} alt={item.tutorName} />
++            {item.imageUrl ? (
++              <img src={item.imageUrl} alt={item.tutorName} />
++            ) : (
++              <span className="tutor-initials" aria-hidden="true">{item.initials}</span>
++            )}
+             <div className="tutor-info">
+               <strong>{item.tutorName}</strong>
+               <span>{item.courseCode}</span>
+               <span>{item.courseTitle}</span>
+             </div>
+-            <button className="view-button" onClick={onViewTutor}>
++            <button className="view-button" onClick={() => onViewTutor(item)}>
+               View
+             </button>
+           </div>

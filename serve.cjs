@@ -2,6 +2,7 @@ const { execFile } = require('node:child_process');
 const { readFile } = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
+const searchTutors = require('./preview-tutors.cjs');
 
 const site = path.join(__dirname, 'site');
 const fallback = path.join(__dirname, 'fallback');
@@ -36,15 +37,25 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
+  let url;
   let relative;
   try {
-    const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
-    relative = decodeURIComponent(pathname).slice(1);
+    url = new URL(request.url, 'http://127.0.0.1');
+    relative = decodeURIComponent(url.pathname).slice(1);
     if (/[\\:\x00]/.test(relative) || relative.split('/').some(segment => segment.startsWith('.'))) {
       throw new Error('Invalid path');
     }
   } catch {
     response.writeHead(400).end();
+    return;
+  }
+
+  if (relative === 'api/search' || relative === 'api/search/') {
+    const body = JSON.stringify(searchTutors(url.searchParams));
+    response.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Length': Buffer.byteLength(body),
+    }).end(request.method === 'HEAD' ? undefined : body);
     return;
   }
 

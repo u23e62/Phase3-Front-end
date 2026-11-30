@@ -6,4 +6,6 @@ The preview uses Node.js and runs locally. The export already contains the produ
 
 The export was built from `Repo/application/frontend` on `main` at `b37a84f`. The database diagnostic is available at `/db-test`.
 
-Live tutor search and the database check require the running application backend and database. The standalone preview responds to API requests with a service-unavailable message.
+The search page opens with three fictional tutors. Use the subject filter or search by course, tutor, or professor, then select **View** to inspect a profile and try the booking screens. Availability and booking are for preview only. The legacy database test requires the application backend and database.
+
+The bundled frontend includes the changes in `footer.patch` and `preview-selection.patch`. To rebuild, make a temporary copy of `Repo/application/frontend`. In that copy, apply `footer.patch` and then `preview-selection.patch` with `git apply --ignore-whitespace <patch-path>`, then run `npm ci`, and `npm run build`. Replace `site/` with the contents of the resulting `dist/`.

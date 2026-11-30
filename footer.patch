@@ -1,0 +1,13 @@
+diff --git a/src/header-footer/headerFooter.jsx b/src/header-footer/headerFooter.jsx
+index 1cacb89..67055c6 100644
+--- a/src/header-footer/headerFooter.jsx
++++ b/src/header-footer/headerFooter.jsx
+@@ -35,7 +35,7 @@ export default function HeaderFooter({
+       />
+       <div className="site-content">{children}</div>
+       <footer className="site-footer">
+-        TutorConnect · SFSU Software Engineering Project CSC 648-848, Fall 2026.
++        TutorConnect
+       </footer>
+     </div>
+   );

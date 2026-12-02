@@ -5,7 +5,8 @@ import { useApp } from '../lib/store';
 import { Link, useRouter } from '../lib/router';
 import { EASE_OUT, FormMessage, useDocumentTitle, useToast } from '../components/ui';
 
-const isSfsu = (email) => email.trim().toLowerCase().endsWith('sfsu.edu');
+// Only real SFSU addresses: name@sfsu.edu or name@mail.sfsu.edu (not look-alikes such as name@mysfsu.edu).
+const isSfsu = (email) => /^[^\s@]+@(mail\.)?sfsu\.edu$/i.test(email.trim());
 
 export default function AuthPage({ mode }) {
   const isLogin = mode === 'login';

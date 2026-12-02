@@ -59,7 +59,7 @@ Run in Chrome against the production build (`Open Frontend.cmd`), automated with
 | Help Me Now | Select Help Me Now | Panel lists available tutors | Pass |
 | Help Me Now request | Request a tutor | "Request sent" confirmation | Pass |
 | Help Me Now close | Press Esc | Panel closes | Pass |
-| Login validation | Empty fields; then a gmail address | Matching error messages | Pass |
+| Login validation | Empty fields; then a look-alike address (student@mysfsu.edu) | Matching error messages | Pass |
 | Register validation | Empty fields; then a gmail address | Matching error messages | Pass |
 | Login success | SFSU email and password | "Logged in as … (Prototype Mode)", then profile | Pass |
 | Save profile | Edit name, Save | "Profile saved"; header name and initials update | Pass |

@@ -70,7 +70,7 @@ export default function SearchPage() {
               type="search"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Try “CSC 220”, “calculus”, or “Rivera”"
+              placeholder="Try “CSC 220” or “Rivera”"
               className="input !h-12 !rounded-[12px] !pl-12 text-base"
               autoComplete="off"
             />

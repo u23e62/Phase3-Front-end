@@ -241,7 +241,7 @@ function AddClassDialog({ open, onClose }) {
             </span>
             <span className="min-w-0">
               <span className="block truncate font-medium">{file ? file.name : 'Choose a PDF or drag it here'}</span>
-              <span className="block text-sm text-ink-3">{file ? `${(file.size / 1024).toFixed(0)} KB, click to replace` : 'Unofficial transcripts are fine'}</span>
+              <span className="block text-sm text-ink-3">{file ? `${file.size < 1024 ? 'Under 1' : Math.round(file.size / 1024)} KB, click to replace` : 'Unofficial transcripts are fine'}</span>
             </span>
           </button>
           <input ref={input} type="file" accept="application/pdf,.pdf" className="sr-only" tabIndex={-1} onChange={(e) => pick(e.target.files[0])} />

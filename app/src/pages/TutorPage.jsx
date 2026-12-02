@@ -198,7 +198,7 @@ function BookingPanel({ tutor }) {
                       )}
                     >
                       <input type="radio" name="slot" value={a} checked={slot === a} onChange={() => setSlot(a)} className="size-4 accent-[var(--color-brand)]" />
-                      <span className="font-medium">{a.slice(0, 3)}</span>
+                      <span className="font-medium">{a.slice(0, 3)}</span>{' '}
                       <span className="text-ink-2">{a.slice(4)}</span>
                     </label>
                   ))}

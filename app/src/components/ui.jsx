@@ -111,9 +111,8 @@ function useOverlayBehavior(open, onClose, panelRef) {
     const panel = panelRef.current;
     const first = panel?.querySelector('[data-autofocus]') ?? panel?.querySelector(FOCUSABLE);
     (first ?? panel)?.focus({ preventScroll: true });
-    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    // scrollbar-gutter: stable (index.css) keeps the layout from shifting here.
     document.body.style.overflow = 'hidden';
-    document.body.style.paddingRight = `${scrollbar}px`;
 
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -136,7 +135,6 @@ function useOverlayBehavior(open, onClose, panelRef) {
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
-      document.body.style.paddingRight = '';
       previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [open, panelRef]);
@@ -261,6 +259,7 @@ export function ToastProvider({ children }) {
               exit={{ opacity: 0, y: 24, transition: { duration: 0.2, ease: EASE_OUT } }}
               transition={{ duration: 0.3, ease: EASE_OUT }}
               role={t.tone === 'error' ? 'alert' : 'status'}
+              data-toast
               className={cx(
                 'pointer-events-auto flex max-w-md items-center gap-2.5 rounded-ctl px-4 py-3 text-sm font-medium shadow-float',
                 t.tone === 'error' ? 'bg-danger text-white' : 'bg-ink text-white',

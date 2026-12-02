@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     button.style.position = 'fixed';
     button.style.bottom = '30px';
     button.style.right = '30px';
-    button.style.backgroundColor = '#5036B5';
+    button.style.backgroundColor = '#5337C0';
     button.style.color = 'white';
     button.style.padding = '15px 25px';
     button.style.border = 'none';
@@ -26,8 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
         margin: auto;
         border: none;
         border-radius: 12px;
-        background: #E5DFFA;
-        color: black;
+        background: #F8FAFC;
+        color: #1F2937;
         font-family: Arial, sans-serif;
         box-sizing: border-box;
     `;
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dialog.setAttribute('aria-labelledby', 'help-title');
 
     dialog.innerHTML = `
-        <h2 id="help-title" style="color: #5036B5;">
+        <h2 id="help-title" style="color: #5337C0;">
             Help Me Now
         </h2>
 
@@ -44,34 +44,34 @@ document.addEventListener('DOMContentLoaded', () => {
             Prototype - simulated availability
         </p>
 
-        <div style="background: #202020; color: white;
+        <div style="background: #FFFFFF; border: 1px solid #D1D5DB; color: #1F2937;
             padding: 20px; border-radius: 8px;
             margin: 15px 0;">
 
             <h3>Priya Okafor</h3>
             <p>CSC 220 - Data Structures</p>
-            <p style="color: lightgreen;">Available now</p>
+            <p style="color: #15803D;">Available now</p>
 
             <button class="request-session"
                 data-tutor="Priya Okafor"
-                style="background: #5036B5; color: white;
+                style="background: #5337C0; color: white;
                 padding: 10px 20px; border-radius: 6px;
                 cursor: pointer;">
                 Request Session
             </button>
         </div>
 
-        <div style="background: #202020; color: white;
+        <div style="background: #FFFFFF; border: 1px solid #D1D5DB; color: #1F2937;
             padding: 20px; border-radius: 8px;
             margin: 15px 0;">
 
             <h3>Maya Chen</h3>
             <p>MATH 226 - Calculus I</p>
-            <p style="color: lightgreen;">Available now</p>
+            <p style="color: #15803D;">Available now</p>
 
             <button class="request-session"
                 data-tutor="Maya Chen"
-                style="background: #5036B5; color: white;
+                style="background: #5337C0; color: white;
                 padding: 10px 20px; border-radius: 6px;
                 cursor: pointer;">
                 Request Session
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <button id="close-help"
-            style="background: white; color: black;
+            style="background: white; color: #1F2937;
             padding: 10px 20px; border-radius: 6px;
             cursor: pointer;">
             Cancel
@@ -107,20 +107,20 @@ document.addEventListener('DOMContentLoaded', () => {
             confirmation.innerHTML = `
                 <div style="text-align: center;">
                     <h2 id="confirmation-title"
-                        style="color: #5036B5;">
+                        style="color: #5337C0;">
                         Session Requested!
                     </h2>
 
                     <p>You have requested an immediate
                         tutoring session with:</p>
 
-                    <div style="background: #202020;
-                        color: white; padding: 20px;
+                    <div style="background: #FFFFFF; border: 1px solid #D1D5DB;
+                        color: #1F2937; padding: 20px;
                         border-radius: 8px; margin: 20px 0;">
 
                         <h3>${tutorName}</h3>
 
-                        <p style="color: lightgreen;">
+                        <p style="color: #15803D;">
                             Waiting for tutor confirmation
                         </p>
                     </div>
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </p>
 
                     <button id="back-home"
-                        style="background: #5036B5;
+                        style="background: #5337C0;
                         color: white; padding: 12px 25px;
                         border-radius: 8px; cursor: pointer;">
                         Back to Home

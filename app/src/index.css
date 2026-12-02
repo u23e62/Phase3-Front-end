@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+
+/* Design tokens. One accent (SF purple), gold only for ratings, green only
+   for live availability. Everything else is ink on cool paper. */
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1d1a24;
+  --color-ink-2: #4f4a59;
+  --color-ink-3: #6b6575;
+  --color-paper: #f6f6f8;
+  --color-surface: #ffffff;
+  --color-line: #e3e1e8;
+  --color-line-strong: #cbc7d3;
+  --color-brand: #463077;
+  --color-brand-hover: #392665;
+  --color-brand-soft: #efebf7;
+  --color-gold: #b98a12;
+  --color-live: #1e7f4a;
+  --color-live-soft: #e5f3eb;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdeceb;
+
+  --radius-ctl: 10px;
+  --radius-card: 16px;
+
+  --shadow-lift: 0 1px 2px rgb(29 26 36 / 0.05), 0 12px 28px -10px rgb(29 26 36 / 0.22);
+  --shadow-float: 0 2px 6px rgb(29 26 36 / 0.08), 0 18px 48px -12px rgb(29 26 36 / 0.3);
+
+  /* Easing from the animate skill: strong ease-out for UI, drawer curve for sheets. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button, [role="button"], a, label[for], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::selection { background: var(--color-brand-soft); }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.125rem;
+    border-radius: var(--radius-ctl);
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      transform 120ms var(--ease-out),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; }
+  .btn-sm { height: 2.25rem; padding: 0 0.875rem; font-size: 0.875rem; }
+  .btn-lg { height: 3rem; padding: 0 1.375rem; font-size: 1rem; }
+
+  .btn-primary { background: var(--color-brand); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-brand-hover); }
+  .btn-secondary { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-line-strong); }
+  .btn-secondary:hover:not(:disabled) { background: var(--color-paper); border-color: var(--color-ink-3); }
+  .btn-ghost { color: var(--color-ink-2); }
+  .btn-ghost:hover:not(:disabled) { background: #ecebf0; color: var(--color-ink); }
+  .btn-danger { background: var(--color-surface); color: var(--color-danger); border-color: #efc4bf; }
+  .btn-danger:hover:not(:disabled) { background: var(--color-danger-soft); }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  .label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.375rem; }
+  .hint { font-size: 0.8125rem; color: var(--color-ink-3); }
+  .input {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius-ctl);
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  textarea.input { height: auto; padding: 0.625rem 0.875rem; resize: vertical; line-height: 1.5; }
+  select.input {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234f4a59' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+  .input::placeholder { color: #8a8494; }
+  .input:hover:not(:disabled):not(:focus) { border-color: var(--color-ink-3); }
+  .input:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(70 48 119 / 0.18); }
+  .input:disabled { background: var(--color-paper); color: var(--color-ink-3); cursor: not-allowed; }
+  .input[aria-invalid="true"] { border-color: var(--color-danger); }
+
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5rem 0.1875rem 0.4375rem;
+    border-radius: 999px;
+    background: var(--color-live-soft);
+    color: var(--color-live);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* Card lift: only on devices with a real hover, so taps don't stick. */
+  .lift {
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--color-line-strong); }
+  }
+}
+
+/* The "live" dot: a slow constant pulse, linear because it never ends. */
+.live-dot { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: live-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes live-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Skeleton shimmer for loading search results. */
+.skeleton {
+  background: linear-gradient(90deg, #ecebf0 0%, #f4f3f7 50%, #ecebf0 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* View transitions: a short crossfade between pages, and the tutor photo
+   morphing from its card into the profile. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after, .skeleton { animation: none; }
+  .lift, .btn { transition-property: background-color, border-color, color, box-shadow; }
+  .btn:active:not(:disabled) { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover { transform: none; }
+  }
+}
